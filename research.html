@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research — Shuhao Li</title>
-  <meta name="description" content="Shuhao Li — PhD research on multi-scale heatwave prediction, community resilience and remote-sensing AI, with prior threads in geospatial machine learning and urban equity." />
+  <meta name="description" content="Shuhao Li’s doctoral research on neighbourhood heatwave forecasting, heat exposure and future adaptation scenarios, plus research platforms and related work." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,7 @@
   <!-- Page transition curtain (must run before body paints to avoid flash) -->
   <script src="./assets/js/page-transition.js"></script>
 </head>
-<body>
+<body class="research-page">
 
   <!-- Nav -->
   <nav class="pw-nav">
@@ -27,7 +27,7 @@
          data-i18n-en="Home" data-i18n-zh="首页">Home</a>
       <a class="pw-nav-link" href="./about.html"
          data-i18n-en="About" data-i18n-zh="关于">About</a>
-      <a class="pw-nav-link is-active" href="./research.html"
+      <a class="pw-nav-link is-active" href="./research.html" aria-current="page"
          data-i18n-en="Research" data-i18n-zh="研究">Research</a>
       <a class="pw-nav-link" href="./projects.html"
          data-i18n-en="Projects" data-i18n-zh="项目">Projects</a>
@@ -39,33 +39,94 @@
     <span class="pw-nav-divider"></span>
   </nav>
 
-  <!-- Research themes grid -->
-  <section class="research-wrapper">
+  <main class="research-wrapper">
     <div class="research-intro">
       <p class="eyebrow" style="margin-bottom: 18px;"
          data-i18n-en="Research" data-i18n-zh="研究方向">Research</p>
-      <h1 class="section-title" data-reveal data-i18n-html
+      <h1 class="section-title" data-i18n-html
           data-i18n-en="Extreme heat, equity<br/>&amp; resilient cities"
           data-i18n-zh="极端高温、公平<br/>与韧性城市">
         Extreme heat, equity<br/>&amp; resilient cities
       </h1>
       <p class="research-intro-lede"
-         data-i18n-en="Several threads run through my work — from mapping urban heat to predicting heatwaves, and asking who a warming city leaves behind. My doctoral research at Cardiff carries them toward multi-scale heat risk and community resilience."
-         data-i18n-zh="几条线索贯穿我的研究——从描绘城市热岛，到预测热浪，再到追问一座持续变暖的城市会把谁落下。我在卡迪夫的博士研究，将它们带向多尺度的高温风险与社区韧性。">
-        Several threads run through my work — from mapping urban heat to predicting
-        heatwaves, and asking who a warming city leaves behind. My doctoral research
-        at Cardiff carries them toward multi-scale heat risk and community resilience.
-      </p>
-      <p class="research-intro-lede" style="max-width: 640px; font-size: var(--type-body);" data-i18n-html
-         data-i18n-en='I am also developing <a href="./terraheat/" target="_blank" rel="noopener" style="color: var(--accent); border-bottom: 0.5px solid var(--accent);">TerraHeat ↗</a>, a demo global heat-field observatory. Future research results will also be visualized and shared through this platform.'
-         data-i18n-zh='我也正在开发 <a href="./terraheat/" target="_blank" rel="noopener" style="color: var(--accent); border-bottom: 0.5px solid var(--accent);">TerraHeat ↗</a>——一个全球热场观测平台 Demo；后续研究成果也会在这里进行可视化展示。'>
-        I am also developing <a href="./terraheat/" target="_blank" rel="noopener" style="color: var(--accent); border-bottom: 0.5px solid var(--accent);">TerraHeat ↗</a>, a demo global heat-field observatory. Future research results will also be visualized and shared through this platform.
+         data-i18n-en="I study where extreme heat occurs, who is most exposed, and how that evidence can help cities and communities adapt."
+         data-i18n-zh="我研究极端高温在哪里发生、哪些人群承受的热暴露更高，以及如何用这些证据支持城市与社区适应。">
+        I study where extreme heat occurs, who is most exposed, and how that
+        evidence can help cities and communities adapt.
       </p>
     </div>
 
-    <div class="research-grid" id="research-grid">
-      <!-- Themes injected by research-modal.js -->
-    </div>
+    <section class="research-section research-phd-lead" aria-labelledby="phd-research-title">
+      <div>
+        <h2 class="research-section-title" id="phd-research-title"
+            data-i18n-en="PhD Research" data-i18n-zh="博士研究">PhD Research</h2>
+        <p class="research-affiliation"
+           data-i18n-en="Cardiff University · Earth Sciences"
+           data-i18n-zh="卡迪夫大学 · 地球科学">Cardiff University · Earth Sciences</p>
+      </div>
+      <div>
+        <p class="research-section-copy"
+           data-i18n-en="My doctoral research uses GeoAI to connect neighbourhood heatwave forecasts with daily travel and future climate scenarios. Starting in London, I study how these patterns shape heat exposure and where urban adaptation could help."
+           data-i18n-zh="我的博士研究使用 GeoAI 将街区热浪预报与日常出行和未来气候情景相结合。我从伦敦出发，研究这些因素如何影响热暴露，以及哪些街区可通过城市适应措施降低风险。">
+          My doctoral research uses GeoAI to connect neighbourhood heatwave
+          forecasts with daily travel and future climate scenarios. Starting in
+          London, I study how these patterns shape heat exposure and where urban
+          adaptation could help.
+        </p>
+        <a class="research-feature-link" href="./phd-research.html">
+          <span data-i18n-en="View details" data-i18n-zh="查看详情">View details</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="research-section" aria-labelledby="research-platforms-title">
+      <h2 class="research-section-title" id="research-platforms-title"
+          data-i18n-en="Research Platforms" data-i18n-zh="研究平台">Research Platforms</h2>
+      <article class="research-feature" aria-labelledby="heatline-title">
+        <div class="research-feature-copy">
+          <h3 id="heatline-title">Heatline</h3>
+          <p class="research-feature-subtitle"
+             data-i18n-en="Extreme Events Atlas"
+             data-i18n-zh="极端事件图谱">Extreme Events Atlas</p>
+          <p class="research-section-copy"
+             data-i18n-en="Our team built Heatline to revisit historical heatwaves across eight cities. The atlas connects city-wide heat maps with analyses of residential exposure, pedestrian heat stress and shade scenarios. Its AI assistant, Atlas, helps users open map layers, compare weather stations and run analyses by asking questions."
+             data-i18n-zh="我们团队开发了 Heatline，用来回看八个城市的历史热浪。图谱连接城市热环境地图、居民热暴露、行人热应激和遮荫情景分析。用户可通过自然语言向 AI 助手 Atlas 查询地图图层、比较气象站或运行分析。">
+            Our team built Heatline to revisit historical heatwaves across eight cities.
+            The atlas connects city-wide heat maps with analyses of residential exposure,
+            pedestrian heat stress and shade scenarios. Its AI assistant, Atlas, helps
+            users open map layers, compare weather stations and run analyses by asking
+            questions.
+          </p>
+          <a class="research-feature-link" href="https://heatline-atlas.abrdns.com/" target="_blank" rel="noopener">
+            <span data-i18n-en="Explore Heatline" data-i18n-zh="探索 Heatline">Explore Heatline</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <figure class="research-feature-preview">
+          <img src="./assets/fig/research/heatline-london.jpg" width="1280" height="720"
+               alt="Heatline map of modelled pedestrian heat under a shade scenario across Greater London."
+               data-i18n-attr-en="alt:Heatline map of modelled pedestrian heat under a shade scenario across Greater London."
+               data-i18n-attr-zh="alt:Heatline 对大伦敦步行网络遮荫情景下的行人热应激模拟地图。"
+               loading="lazy" decoding="async" />
+          <figcaption data-i18n-en="Greater London · 18 July 2022 · Shade scenario"
+                      data-i18n-zh="大伦敦 · 2022 年 7 月 18 日 · 遮荫情景">Greater London · 18 July 2022 · Shade scenario</figcaption>
+        </figure>
+      </article>
+      <p class="research-platform-related">
+        <a href="./terraheat/" target="_blank" rel="noopener"
+           data-i18n-en="TerraHeat · Global Heat Observatory ↗"
+           data-i18n-zh="TerraHeat · 全球热场观测 ↗">TerraHeat · Global Heat Observatory ↗</a>
+      </p>
+    </section>
+
+    <section class="research-section" aria-labelledby="research-themes-title">
+      <h2 class="research-section-title" id="research-themes-title"
+          data-i18n-en="Research Themes" data-i18n-zh="研究主题">Research Themes</h2>
+      <div class="research-grid" id="research-grid">
+        <!-- Themes injected by research-modal.js -->
+      </div>
+    </section>
 
     <div class="research-foot-links">
       <a href="./about.html"
@@ -75,7 +136,7 @@
       <a href="./publications.html"
          data-i18n-en="Read publications ↗" data-i18n-zh="阅读论著 ↗">Read publications ↗</a>
     </div>
-  </section>
+  </main>
 
   <footer class="pw-footer"
           data-i18n-en="© 2025 Shuhao Li"
@@ -86,7 +147,6 @@
 
   <!-- Scripts -->
   <script src="./assets/js/i18n.js" defer></script>
-  <script src="./assets/js/reveal-words.js" defer></script>
   <script src="./assets/js/research-modal.js" defer></script>
 </body>
 </html>

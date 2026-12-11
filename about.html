@@ -20,7 +20,7 @@
   <!-- Page transition curtain (must run before body paints to avoid flash) -->
   <script src="./assets/js/page-transition.js"></script>
 </head>
-<body>
+<body class="about-page">
 
   <!-- Nav -->
   <nav class="pw-nav">
@@ -28,7 +28,7 @@
     <div class="pw-nav-links">
       <a class="pw-nav-link" href="./index.html"
          data-i18n-en="Home" data-i18n-zh="首页">Home</a>
-      <a class="pw-nav-link is-active" href="./about.html"
+      <a class="pw-nav-link is-active" href="./about.html" aria-current="page"
          data-i18n-en="About" data-i18n-zh="关于">About</a>
       <a class="pw-nav-link" href="./research.html"
          data-i18n-en="Research" data-i18n-zh="研究">Research</a>
@@ -49,28 +49,28 @@
         <img class="bio-portrait" src="./assets/fig/GitHub.jpg" alt="Shuhao Li" />
         <h2 class="bio-name">Shuhao&nbsp;Li</h2>
         <p class="bio-role" data-i18n-html
-           data-i18n-en="Incoming PhD, Cardiff University<br/>MSc, University of Bristol"
-           data-i18n-zh="卡迪夫大学 · 准博士<br/>布里斯托大学 · 硕士">
-          Incoming PhD, Cardiff University<br/>MSc, University of Bristol
+           data-i18n-en="PhD researcher, Cardiff University<br/>MSc, University of Bristol"
+           data-i18n-zh="卡迪夫大学 · 在读博士<br/>布里斯托大学 · 硕士">
+          PhD researcher, Cardiff University<br/>MSc, University of Bristol
         </p>
-        <p class="bio-blurb" data-i18n-en="Geospatial data science, urban equity and resilient cities. Combining GIS, remote sensing and machine learning to study how data can map—and respond to—inequality."
-           data-i18n-zh="地理空间数据科学、城市公平与韧性城市。结合 GIS、遥感与机器学习，研究数据如何揭示并回应不平等。">
-          Geospatial data science, urban equity and resilient cities.
-          Combining GIS, remote sensing and machine learning to study how
-          data can map—and respond to—inequality.
+        <p class="bio-blurb"
+           data-i18n-en="I use geospatial data science to study extreme heat, unequal exposure and community resilience."
+           data-i18n-zh="我使用地理空间数据科学方法研究极端高温、热暴露不平等与社区韧性。">
+          I use geospatial data science to study extreme heat, unequal exposure
+          and community resilience.
         </p>
         <ul class="bio-meta-list">
           <li>
             <span class="bio-meta-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-7.58-7-13a7 7 0 1 1 14 0c0 5.42-7 13-7 13z"/><circle cx="12" cy="9" r="2.6"/></svg>
             </span>
-            <span class="bio-meta-val" data-i18n-en="Wenzhou · Beijing, CN" data-i18n-zh="中国 温州 · 北京">Wenzhou · Beijing, CN</span>
+            <span class="bio-meta-val" data-i18n-en="Cardiff, Wales, UK" data-i18n-zh="英国威尔士 · 卡迪夫">Cardiff, Wales, UK</span>
           </li>
           <li>
             <span class="bio-meta-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>
             </span>
-            <span class="bio-meta-val">51WORLD Digital Twin</span>
+            <span class="bio-meta-val" data-i18n-en="Cardiff University" data-i18n-zh="卡迪夫大学">Cardiff University</span>
           </li>
           <li>
             <span class="bio-meta-icon" aria-hidden="true">
@@ -116,16 +116,14 @@
       <div class="bio-text">
         <h3 data-i18n-en="About" data-i18n-zh="个人简介">About</h3>
         <p data-i18n-html
-           data-i18n-en="I am a researcher passionate about exploring the intersection of <strong>geospatial data, urban sustainability, and social equity</strong>. I recently completed an MSc in Geographic Data Science and Spatial Analytics at the University of Bristol, building on undergraduate training in Geographic Information Science at Jiangxi University of Science and Technology. My work combines GIS, remote sensing, and data-driven modelling to investigate how cities can become smarter, fairer, and more resilient under environmental and social pressure."
-           data-i18n-zh="我是一名研究者，致力于探索 <strong>地理空间数据、城市可持续性与社会公平</strong> 的交叉领域。我于布里斯托大学完成地理数据科学与空间分析硕士学位，本科毕业于江西理工大学地理信息科学专业。我的工作结合 GIS、遥感与数据驱动建模，研究在环境与社会压力下，城市如何变得更智慧、更公平、更具韧性。">
-          I am a researcher passionate about exploring the intersection of
-          <strong>geospatial data, urban sustainability, and social equity</strong>.
-          I recently completed an MSc in Geographic Data Science and Spatial Analytics
-          at the University of Bristol, building on undergraduate training in
-          Geographic Information Science at Jiangxi University of Science and Technology.
-          My work combines GIS, remote sensing, and data-driven modelling to investigate
-          how cities can become smarter, fairer, and more resilient under environmental
-          and social pressure.
+           data-i18n-en="I am a <strong>PhD researcher in Earth Sciences at Cardiff University</strong>. I combine GIS, remote sensing and geospatial modelling to study extreme heat across scales, who is most exposed, and how communities can adapt. I completed an MSc in Geographic Data Science and Spatial Analytics at the University of Bristol and a BSc in Geographic Information Science at Jiangxi University of Science and Technology."
+           data-i18n-zh="我目前在<strong>卡迪夫大学攻读地球科学博士</strong>。我结合 GIS、遥感与地理空间建模，研究不同空间尺度上的极端高温、热暴露不平等与社区适应。我在布里斯托大学获得地理数据科学与空间分析硕士学位，本科毕业于江西理工大学地理信息科学专业。">
+          I am a <strong>PhD researcher in Earth Sciences at Cardiff University</strong>.
+          I combine GIS, remote sensing and geospatial modelling to study extreme
+          heat across scales, who is most exposed, and how communities can adapt.
+          I completed an MSc in Geographic Data Science and Spatial Analytics at
+          the University of Bristol and a BSc in Geographic Information Science
+          at Jiangxi University of Science and Technology.
         </p>
         <p data-i18n-html
            data-i18n-en="My long-term goal is to reveal and address the <strong>hidden inequalities faced by vulnerable communities</strong> in urban environments — particularly around infrastructure access, exposure to environmental risk, and resilience to extreme weather. By pairing geospatial big data with machine learning, I aim to contribute research that informs <strong>data-driven policies for sustainable and inclusive urban development</strong>."
@@ -157,11 +155,11 @@
               data-i18n-en="<strong>09/2023 – 11/2024</strong> · M.Sc. Geographic Data Science and Spatial Analytics, University of Bristol"
               data-i18n-zh="<strong>2023.09 – 2024.11</strong> · 布里斯托大学 地理数据科学与空间分析 硕士"><strong>09/2023 – 11/2024</strong> · M.Sc. Geographic Data Science and Spatial Analytics, University of Bristol</li>
           <li data-i18n-html
-              data-i18n-en="<strong>02/2025 – present</strong> · Technology &amp; Business Manager, 51WORLD Digital Twin Technology Co., Ltd."
-              data-i18n-zh="<strong>2025.02 – 至今</strong> · 51WORLD 数字孪生技术有限公司 技术与商务经理"><strong>02/2025 – present</strong> · Technology &amp; Business Manager, 51WORLD Digital Twin Technology Co., Ltd.</li>
+              data-i18n-en="<strong>Joined 02/2025</strong> · Former Technology &amp; Business Manager, 51WORLD Digital Twin Technology Co., Ltd."
+              data-i18n-zh="<strong>2025.02 入职</strong> · 曾任 51WORLD 数字孪生技术有限公司技术与商务经理"><strong>Joined 02/2025</strong> · Former Technology &amp; Business Manager, 51WORLD Digital Twin Technology Co., Ltd.</li>
           <li data-i18n-html
-              data-i18n-en="<strong>From 09/2026</strong> · Ph.D. in Earth Sciences, Cardiff University (incoming)"
-              data-i18n-zh="<strong>2026.09 起</strong> · 卡迪夫大学 地球科学 博士（即将入学）"><strong>From 09/2026</strong> · Ph.D. in Earth Sciences, Cardiff University (incoming)</li>
+              data-i18n-en="<strong>09/2026 – present</strong> · PhD in Earth Sciences, Cardiff University"
+              data-i18n-zh="<strong>2026.09 – 至今</strong> · 卡迪夫大学 地球科学博士在读"><strong>09/2026 – present</strong> · PhD in Earth Sciences, Cardiff University</li>
           <li data-i18n-html
               data-i18n-en="<strong>Internships</strong> · GIS engineering, digital-twin technology, and international organisations (UNIDO, CCP12, WCCO)"
               data-i18n-zh="<strong>实习经历</strong> · GIS 工程、数字孪生技术，以及国际组织（UNIDO、CCP12、WCCO）"><strong>Internships</strong> · GIS engineering, digital-twin technology, and international organisations (UNIDO, CCP12, WCCO)</li>
@@ -221,16 +219,18 @@
         A field-book of the places<br/>that shaped this path
       </h2>
       <p class="journey2-lede"
-         data-i18n-en="From a small city in Zhejiang to a data-science lab in Bristol, the digital-twin office in Beijing, and on to an Earth-science doctorate in Cardiff — five coordinates, five chapters."
-         data-i18n-zh="从浙江的小城到布里斯托的数据科学实验室，再到北京的数字孪生办公室，并继续走向卡迪夫的地球科学博士——五个坐标，五个章节。">
-        From a small city in Zhejiang to a data-science lab in Bristol,
-        the digital-twin office in Beijing, and on to an Earth-science
-        doctorate in Cardiff — five coordinates, five chapters.
+         data-i18n-en="Five places trace my journey from growing up in Wenzhou to studying GIS in Ganzhou and data science in Bristol, working in Beijing, and now pursuing my PhD in Cardiff."
+         data-i18n-zh="五个地点串起我的经历，从温州长大，到赣州学习 GIS、在布里斯托学习数据科学，再到北京工作，如今在卡迪夫攻读博士。">
+        Five places trace my journey from growing up in Wenzhou to studying GIS
+        in Ganzhou and data science in Bristol, working in Beijing, and now
+        pursuing my PhD in Cardiff.
       </p>
     </div>
 
     <div class="journey2-map-wrap">
-      <div class="journey2-map" id="bio-map"></div>
+      <div class="journey2-map" id="bio-map" role="region" aria-label="Journey map"
+           data-i18n-attr-en="aria-label:Journey map"
+           data-i18n-attr-zh="aria-label:旅程地图"></div>
 
       <!-- Floating place cards (anchored to markers by bio-map.js) -->
       <div class="journey2-stations" id="journey2-stations">
@@ -320,15 +320,13 @@
             <div class="journey2-card-body">
               <span class="journey2-num">04</span>
               <h3 class="journey2-place" data-i18n-en="Beijing" data-i18n-zh="北京">Beijing</h3>
-              <p class="journey2-period" data-i18n-en="2025 – present · 51WORLD Digital Twin" data-i18n-zh="2025—至今 · 51WORLD 数字孪生">2025 – present · 51WORLD Digital Twin</p>
+              <p class="journey2-period" data-i18n-en="Joined 2025 · 51WORLD Digital Twin" data-i18n-zh="2025 年入职 · 51WORLD 数字孪生">Joined 2025 · 51WORLD Digital Twin</p>
               <p class="journey2-prose"
-                 data-i18n-en="Back to China, this time to the capital. At 51WORLD I work where geospatial data meets industry: city-scale digital twins, sensor fusion, and the messy politics of standing in a planning meeting and explaining what a model can — and cannot — say about a city."
-                 data-i18n-zh="回到中国，这一次在首都。在 51WORLD，我的工作在地理空间数据与产业之间：城市级数字孪生、多源传感器融合，以及站在规划会议里讲清楚“一个模型能讲什么、不能讲什么”那些现实的东西。">
-                Back to China, this time to the capital. At 51WORLD I work
-                where geospatial data meets industry: city-scale digital twins,
-                sensor fusion, and the messy politics of standing in a planning
-                meeting and explaining what a model can — and cannot — say
-                about a city.
+                 data-i18n-en="I returned to China to work in Beijing. At 51WORLD, I worked on city-scale digital twins and sensor fusion, and learned how to explain a model’s findings and limitations in planning meetings."
+                 data-i18n-zh="我回到中国，在北京加入 51WORLD，参与城市级数字孪生和多源传感器融合工作，也学习如何在规划会议上讲清模型的结果与局限。">
+                I returned to China to work in Beijing. At 51WORLD, I worked on
+                city-scale digital twins and sensor fusion, and learned how to
+                explain a model’s findings and limitations in planning meetings.
               </p>
             </div>
             <div class="journey2-card-photos">
@@ -347,15 +345,14 @@
             <div class="journey2-card-body">
               <span class="journey2-num">05</span>
               <h3 class="journey2-place" data-i18n-en="Cardiff" data-i18n-zh="卡迪夫">Cardiff</h3>
-              <p class="journey2-period" data-i18n-en="Upcoming · Ph.D. Earth Sciences, Cardiff University" data-i18n-zh="即将启程 · 卡迪夫大学 · 地球科学 博士">Upcoming · Ph.D. Earth Sciences, Cardiff University</p>
+              <p class="journey2-period" data-i18n-en="2026 – present · PhD, Cardiff University" data-i18n-zh="2026 年至今 · 卡迪夫大学 · 博士在读">2026 – present · PhD, Cardiff University</p>
               <p class="journey2-prose"
-                 data-i18n-en="Back across the world to Wales, where the next chapter begins. At Cardiff University I turn toward Earth Sciences — reading the planet at the scale of deep time and living systems, and folding geospatial data and machine learning into questions about how the Earth, its climate and its people change together."
-                 data-i18n-zh="再次跨越世界，来到威尔士，新的篇章在此开启。在卡迪夫大学，我转向地球科学——以深时与地球系统的尺度阅读这颗星球，并把地理空间数据与机器学习，融入对地球、气候与人类如何共同演变的追问。">
-                Back across the world to Wales, where the next chapter begins.
-                At Cardiff University I turn toward Earth Sciences — reading the
-                planet at the scale of deep time and living systems, and folding
-                geospatial data and machine learning into questions about how the
-                Earth, its climate and its people change together.
+                 data-i18n-en="I moved to Wales for my PhD in Earth Sciences at Cardiff University. Here I use geospatial data to study heatwaves, how heat exposure varies between neighbourhoods, and where communities need support to adapt."
+                 data-i18n-zh="我来到威尔士，在卡迪夫大学攻读地球科学博士。我用地理空间数据研究热浪，关注不同街区的热暴露差异，以及哪些社区更需要适应支持。">
+                I moved to Wales for my PhD in Earth Sciences at Cardiff University.
+                Here I use geospatial data to study heatwaves, how heat exposure
+                varies between neighbourhoods, and where communities need support
+                to adapt.
               </p>
             </div>
             <div class="journey2-card-photos">
@@ -372,9 +369,12 @@
       </div>
 
       <!-- Travel controls floating over the map -->
-      <button class="journey2-arrow is-prev" type="button" aria-label="Previous place">‹</button>
-      <button class="journey2-arrow is-next" type="button" aria-label="Next place">›</button>
-      <nav class="journey2-timeline" id="journey2-timeline" aria-label="Journey timeline"></nav>
+      <button class="journey2-arrow is-prev" type="button" aria-label="Previous place"
+              data-i18n-attr-en="aria-label:Previous place" data-i18n-attr-zh="aria-label:上一个地点">‹</button>
+      <button class="journey2-arrow is-next" type="button" aria-label="Next place"
+              data-i18n-attr-en="aria-label:Next place" data-i18n-attr-zh="aria-label:下一个地点">›</button>
+      <nav class="journey2-timeline" id="journey2-timeline" aria-label="Journey timeline"
+           data-i18n-attr-en="aria-label:Journey timeline" data-i18n-attr-zh="aria-label:旅程时间线"></nav>
       <p class="journey2-hint"
          data-i18n-en="Tap a pin · ← → · or the timeline below"
          data-i18n-zh="点按地点 · ← → · 或下方时间线">Tap a pin · ← → · or the timeline below</p>

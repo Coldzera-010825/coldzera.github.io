@@ -7,6 +7,13 @@
 (function () {
   'use strict';
 
+  const PHD_PROJECTS = {
+    wp1: { en: 'Objective 1 · AlphaEarth and air temperature', zh: '目标 1 · AlphaEarth 与热浪气温估计' },
+    wp2: { en: 'Objective 2 · Neighbourhood heatwave forecasting', zh: '目标 2 · 街区尺度热浪预报' },
+    wp3: { en: 'Objective 3 · Heat exposure and access to cooling', zh: '目标 3 · 热暴露与降温空间可达性' },
+    wp4: { en: 'Objective 4 · Future heatwaves and urban adaptation', zh: '目标 4 · 未来热浪与城市适应情景' },
+  };
+
   const THEMES = [
     {
       id: 'uhi',
@@ -22,12 +29,15 @@
         '从描绘城市热岛，到预测把整片社区置于风险中的热浪。',
       body: [
         'Heat does not reach a city evenly. Working-class neighbourhoods, ageing high-rises and communities far from green space carry the worst of urban heat — and the health consequences that follow. My earlier work mapped this with Landsat thermal imagery, sociodemographic data and machine learning, surfacing the populations most exposed.',
-        'This is now the focus of my doctoral research at Cardiff: multi-scale heatwave prediction that fuses satellite remote sensing with machine learning, then links the resulting hazard maps to community resilience — modelling how elderly, low-income and outdoor-working groups actually adapt, so that cooling and green infrastructure reach those most often left behind.',
       ],
       bodyZh: [
         '高温不会均匀地抵达一座城市。工薪阶层社区、老旧高层、远离绿地的街区，承受着城市高温最严重的部分——以及随之而来的健康代价。我此前的工作用 Landsat 热红外影像、社会人口数据与机器学习描绘了这一点，识别出最易暴露的人群。',
-        '这如今是我在卡迪夫博士研究的重心：多尺度的热浪预测——把卫星遥感与机器学习相融合，再将由此得到的致灾地图与社区韧性连接起来：模拟老人、低收入者与户外工作者如何真实地适应高温，让降温与绿色基础设施真正触及最常被落下的人群。',
       ],
+      doctoral: {
+        en: 'My PhD examines this risk over two timescales. The forecast project asks which neighbourhoods stay hot during an approaching heatwave. The climate project tests whether the local temperature relationships transfer to climate simulations and explores how surface changes could reduce future exposure.',
+        zh: '我的博士研究在两个时间尺度上分析热风险。短期预报关注即将到来的热浪中哪些街区会持续高温。气候情景研究检验局地温度关系能否迁移到气候模拟，并探索地表改造能否降低未来暴露。',
+        projects: ['wp2', 'wp4'],
+      },
       image: './assets/fig/research/heat%20risk.png',
       visual: 'uhi',
     },
@@ -51,6 +61,11 @@
         '一颗卫星能告诉你一件事，一份普查数据告诉你另一件事。研究真正的工作，是把它们优雅、透明地融合在一起——尊重每一种数据能说与不能说的东西。',
         '近期的合作研究在珠江流域的碳排放栅格上使用了 SHAP 可解释模型，识别出森林是主导性的碳汇，建设用地是增长最快的排放源。在这里，可解释性不是奢侈品，而是让研究结果真正可用的前提。',
       ],
+      doctoral: {
+        en: 'In the PhD, I compare models on the same station observations to isolate what AlphaEarth adds to conventional inputs. The findings will inform which features enter a spatiotemporal model for neighbourhood heatwave forecasts.',
+        zh: '博士阶段，我将在相同站点观测和数据划分下比较模型，检验 AlphaEarth 在常规输入之外提供的信息。对比结果将用于选择街区热浪时空预报模型的输入特征。',
+        projects: ['wp1', 'wp2'],
+      },
       image: './assets/fig/research/AI_ML.png',
       visual: 'ml',
     },
@@ -74,6 +89,11 @@
         '南昌的 CA-Markov 模拟；东江流域的 CSLE 土壤流失建模；赣州城乡 PM2.5 时空差异分析。',
         '每一个项目，都是关于一片区域的地表如何被重塑的不同问题——被建设、被侵蚀、被空气。它们共同构成了一个我反复回到的数据集：当我们要把"可持续"翻译成数字时，究竟在说什么。',
       ],
+      doctoral: {
+        en: 'I use satellite-derived vegetation and built-cover information to describe the land around weather stations. In the future heatwave study, I will vary tree cover, paving or roofs under the same climate conditions to estimate the effect of urban surface changes.',
+        zh: '我用卫星衍生的植被和建成区覆盖数据描述气象站周围的地表。在未来热浪研究中，我将在相同气候条件下调整树冠、铺装或屋顶，估计地表改造的影响。',
+        projects: ['wp1', 'wp4'],
+      },
       image: './assets/fig/research/urban%20land%20use.png',
       visual: 'rs',
     },
@@ -97,6 +117,11 @@
         '谁能走到诊所、公园、一个安全的公交站？市中心与外围之间，这样的距离又会如何变化？环境正义研究的成败，正系于对这些问题的回答。',
         '在布里斯托，我搭建了 U-Safety——一条多源数据流水线，将犯罪统计、交通数据与空间特征与机器学习导出的安全指数结合，再以 Dijkstra 与 A* 算法为学生通勤规划最低风险路径。其中的原则可以推广：数据基础设施即政策基础设施。',
       ],
+      doctoral: {
+        en: 'My PhD brings accessibility into heat exposure research. I will compare exposure at home with exposure during daily travel, then examine whether people can reach cooling spaces while those places are open and temperatures are high.',
+        zh: '我的博士研究把可达性纳入热暴露分析。我会对比居住地与日常出行中的热暴露，再检验居民能否在高温时段到达仍在开放的降温空间。',
+        projects: ['wp3'],
+      },
       image: './assets/fig/research/env%20justice.png',
       visual: 'justice',
     },
@@ -178,21 +203,22 @@
   const grid = document.getElementById('research-grid');
   if (!grid) return;
 
-  THEMES.forEach((theme, idx) => {
-    const card = document.createElement('div');
+  THEMES.forEach((theme) => {
+    const card = document.createElement('button');
+    card.type = 'button';
     card.className = 'research-box';
     card.dataset.themeId = theme.id;
-    card.style.transitionDelay = (idx * 80) + 'ms';
+    card.setAttribute('aria-haspopup', 'dialog');
     card.innerHTML = `
-      <div class="research-box-visual">${renderVisual(theme)}</div>
-      <span class="research-box-cue"
+      <span class="research-box-visual" aria-hidden="true">${renderVisual(theme)}</span>
+      <span class="research-box-cue" aria-hidden="true"
             data-i18n-en="Open&nbsp;→" data-i18n-zh="展开&nbsp;→"
             data-i18n-html>${pick('Open\u00A0→', '展开\u00A0→')}</span>
-      <div class="research-box-meta">
+      <span class="research-box-meta">
         <span class="research-box-title"
               data-i18n-en="${attr(theme.title)}"
               data-i18n-zh="${attr(theme.titleZh)}">${pick(theme.title, theme.titleZh)}</span>
-      </div>
+      </span>
     `;
     card.addEventListener('click', () => openModal(theme, card));
     grid.appendChild(card);
@@ -206,11 +232,16 @@
     if (activeCard) return;
     activeCard = cardEl;
     const r = cardEl.getBoundingClientRect();
+    let closing = false;
 
-    // Build overlay + frame
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'pw-research-dialog';
+    dialog.setAttribute('aria-labelledby', 'research-modal-title');
+
     const overlay = document.createElement('div');
     overlay.className = 'research-modal-overlay';
-    modalRoot.appendChild(overlay);
+    dialog.appendChild(overlay);
 
     const frame = document.createElement('div');
     frame.className = 'pw-research-modal-frame';
@@ -221,10 +252,10 @@
                   width 620ms var(--ease), height 620ms var(--ease);
     `;
     frame.innerHTML = `
-      <div style="position:absolute;inset:0;opacity:1;transition:opacity 620ms ease;">
+      <div data-visual aria-hidden="true" style="position:absolute;inset:0;opacity:1;transition:opacity 620ms ease;">
         ${renderVisual(theme)}
       </div>
-      <button class="research-modal-close" type="button"
+      <button class="research-modal-close" type="button" autofocus
               aria-label="Close"
               data-i18n-attr-en="aria-label:Close"
               data-i18n-attr-zh="aria-label:关闭">
@@ -239,13 +270,25 @@
           <p class="eyebrow" style="margin-bottom: 18px;"
              data-i18n-en="${attr(theme.kicker)}"
              data-i18n-zh="${attr(theme.kickerZh)}">${pick(theme.kicker, theme.kickerZh)}</p>
-          <h2 data-i18n-en="${attr(theme.title)}"
+          <h2 id="research-modal-title" data-i18n-en="${attr(theme.title)}"
               data-i18n-zh="${attr(theme.titleZh)}">${pick(theme.title, theme.titleZh)}</h2>
           <div class="modal-rule" style="background:${theme.accent};"></div>
           <p style="font-weight: 500;"
              data-i18n-en="${attr(theme.tagline)}"
              data-i18n-zh="${attr(theme.taglineZh)}">${pick(theme.tagline, theme.taglineZh)}</p>
           ${theme.body.map((p, i) => `<p data-i18n-en="${attr(p)}" data-i18n-zh="${attr(theme.bodyZh[i])}">${pick(p, theme.bodyZh[i])}</p>`).join('')}
+          <section class="research-modal-phd" aria-labelledby="research-modal-phd-title">
+            <h3 id="research-modal-phd-title"
+                data-i18n-en="In my PhD research" data-i18n-zh="在我的博士研究中">${pick('In my PhD research', '在我的博士研究中')}</h3>
+            <p data-i18n-en="${attr(theme.doctoral.en)}" data-i18n-zh="${attr(theme.doctoral.zh)}">${pick(theme.doctoral.en, theme.doctoral.zh)}</p>
+            <ul class="research-modal-phd-links">
+              ${theme.doctoral.projects.map((id) => {
+                const { en, zh } = PHD_PROJECTS[id];
+                return `<li><a class="phd-text-link" href="./phd-research.html#${id}"
+                           data-i18n-en="${attr(en)}" data-i18n-zh="${attr(zh)}">${pick(en, zh)}</a></li>`;
+              }).join('')}
+            </ul>
+          </section>
           <p style="margin-top: 40px;">
             <a href="./projects.html" style="color: ${theme.accent}; border-bottom: 0.5px solid ${theme.accent}; padding-bottom: 2px;"
                data-i18n-en="See related projects ↗"
@@ -254,73 +297,74 @@
         </div>
       </div>
     `;
-    modalRoot.appendChild(frame);
+    dialog.appendChild(frame);
+    modalRoot.appendChild(dialog);
 
     // Newly inserted nodes need to pick up the current language too.
     document.dispatchEvent(new CustomEvent('pw-i18n-refresh'));
 
     // Initial inner state: hidden
     const inner = frame.querySelector('[data-inner]');
-    const visual = frame.querySelector('div[style*="opacity:1"]');
+    const visual = frame.querySelector('[data-visual]');
     inner.style.opacity = '0';
     inner.style.transition = 'opacity 420ms ease 200ms';
     inner.style.overflowY = 'hidden';
     inner.style.pointerEvents = 'none';
 
     document.body.style.overflow = 'hidden';
+    dialog.showModal();
     cardEl.style.visibility = 'hidden';
 
     // Trigger FLIP: next frame
     requestAnimationFrame(() => {
+      if (closing) return;
       overlay.classList.add('is-open');
       frame.classList.add('is-full');
       frame.style.top = '0px';
       frame.style.left = '0px';
-      frame.style.width = '100vw';
-      frame.style.height = '100vh';
+      frame.style.width = '100%';
+      frame.style.height = '100%';
       visual.style.opacity = '0.18';
       // Reveal inner after frame finishes growing
       setTimeout(() => {
+        if (closing) return;
         inner.style.opacity = '1';
         inner.style.overflowY = 'auto';
         inner.style.pointerEvents = 'auto';
-      }, 320);
+      }, reducedMotion ? 0 : 320);
     });
 
-    const close = () => closeModal(theme, cardEl, overlay, frame, visual, inner, r);
+    function close() {
+      if (closing) return;
+      closing = true;
+      inner.style.opacity = '0';
+      inner.style.overflowY = 'hidden';
+      inner.style.pointerEvents = 'none';
+      visual.style.opacity = '1';
+      overlay.classList.remove('is-open');
+
+      const cardBounds = cardEl.getBoundingClientRect();
+      frame.classList.remove('is-full');
+      frame.style.top = cardBounds.top + 'px';
+      frame.style.left = cardBounds.left + 'px';
+      frame.style.width = cardBounds.width + 'px';
+      frame.style.height = cardBounds.height + 'px';
+
+      setTimeout(() => {
+        cardEl.style.visibility = '';
+        dialog.close();
+        dialog.remove();
+        document.body.style.overflow = '';
+        activeCard = null;
+        cardEl.focus({ preventScroll: true });
+      }, reducedMotion ? 0 : 640);
+    }
+
     overlay.addEventListener('click', close);
     frame.querySelector('.research-modal-close').addEventListener('click', close);
-    document.addEventListener('keydown', escHandler);
-
-    function escHandler(e) {
-      if (e.key === 'Escape') {
-        document.removeEventListener('keydown', escHandler);
-        close();
-      }
-    }
-  }
-
-  function closeModal(theme, cardEl, overlay, frame, visual, inner, rect) {
-    inner.style.opacity = '0';
-    inner.style.overflowY = 'hidden';
-    inner.style.pointerEvents = 'none';
-    visual.style.opacity = '1';
-    overlay.classList.remove('is-open');
-
-    // Recompute rect (window may have scrolled)
-    const r = cardEl.getBoundingClientRect();
-    frame.classList.remove('is-full');
-    frame.style.top = r.top + 'px';
-    frame.style.left = r.left + 'px';
-    frame.style.width = r.width + 'px';
-    frame.style.height = r.height + 'px';
-
-    setTimeout(() => {
-      modalRoot.removeChild(overlay);
-      modalRoot.removeChild(frame);
-      cardEl.style.visibility = 'visible';
-      document.body.style.overflow = '';
-      activeCard = null;
-    }, 640);
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      close();
+    });
   }
 })();

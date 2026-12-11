@@ -1,6 +1,6 @@
 ﻿/* ================================================================
    bio-map.js — Full-bleed "story map" of the places I've lived
-   - One Leaflet map fills the band (Carto Voyager + OSM fallback)
+   - One Leaflet map fills the band with OpenStreetMap tiles
    - Numbered pins + bowed, dashed travel arcs between places
    - Each .journey2-station is a floating, semi-transparent card.
      The ACTIVE card is anchored beside its marker (screen-space),
@@ -34,6 +34,7 @@
 
   // Timeline container is referenced from several helpers — grab it early.
   const timelineEl = document.getElementById('journey2-timeline');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------------- Map ---------------- */
   const map = L.map(mapEl, {
@@ -45,30 +46,13 @@
   }).setView([34, 60], 3);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-  // CartoDB Voyager — open, OSM-based, gentle palette that fits the
-  // editorial paper aesthetic; falls back to plain OSM if unreachable.
-  const primary = L.tileLayer(
-    'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    {
-      maxZoom: 12, minZoom: 2,
-      subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    }
-  );
-  const fallback = L.tileLayer(
+  const basemap = L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
       maxZoom: 12, minZoom: 2,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }
   );
-  primary.on('tileerror', () => {
-    if (!map.hasLayer(fallback)) {
-      map.removeLayer(primary);
-      fallback.addTo(map);
-    }
-  });
-  primary.addTo(map);
 
   /* ---------------- Station model ---------------- */
   const stations = stationEls.map((el) => {
@@ -188,7 +172,12 @@
   }
   function setActiveChip(i) {
     if (!timelineEl) return;
-    Array.from(timelineEl.children).forEach((c, k) => c.classList.toggle('is-active', k === i));
+    Array.from(timelineEl.children).forEach((chip, index) => {
+      const selected = index === i;
+      chip.classList.toggle('is-active', selected);
+      if (selected) chip.setAttribute('aria-current', 'step');
+      else chip.removeAttribute('aria-current');
+    });
   }
 
   function goTo(i) {
@@ -204,8 +193,7 @@
     st.photoIdx = 0;
 
     const token = ++navToken;
-    map.flyTo(st.latlng, st.zoom, { duration: 1.1, easeLinearity: 0.25 });
-    map.once('moveend', () => {
+    const reveal = () => {
       if (token !== navToken) return; // superseded by a newer navigation
       active = i;
       renderPhotos(st);
@@ -215,7 +203,14 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (token === navToken) st.el.classList.add('is-shown');
       }));
-    });
+    };
+    if (reducedMotion.matches) {
+      map.setView(st.latlng, st.zoom, { animate: false });
+      reveal();
+    } else {
+      map.once('moveend', reveal);
+      map.flyTo(st.latlng, st.zoom, { duration: 1.1, easeLinearity: 0.25 });
+    }
   }
 
   // Keep the active card glued to its marker during manual pan / zoom
@@ -256,7 +251,7 @@
     entries.forEach((e) => { keyActive = e.isIntersecting; });
   }, { threshold: 0.2 }).observe(wrap);
   document.addEventListener('keydown', (e) => {
-    if (!keyActive || !opened) return;
+    if (!keyActive || !opened || mapEl.contains(e.target)) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
   });
@@ -287,17 +282,19 @@
      band, reveals the map, and flies into the first chapter — a calm,
      deliberate way into the journey. */
   const section = document.getElementById('journey-section');
+  const startBtn = section ? section.querySelector('.journey2-gate-start') : null;
+  const journeyControls = [mapEl, prevBtn, nextBtn, timelineEl].filter(Boolean);
   if (section) section.classList.add('j2-locked');
 
   let opened = false;
 
-  function prep() {
-    map.invalidateSize();
-    // Pre-frame every pin (hidden behind the gate) so tiles are warm.
-    const bounds = L.latLngBounds(stations.map((s) => s.latlng));
-    map.fitBounds(bounds, { padding: [80, 80], maxZoom: 4, animate: false });
+  function setJourneyControls(isOpen) {
+    journeyControls.forEach((control) => { control.inert = !isOpen; });
+    if (startBtn) startBtn.inert = isOpen;
   }
-  setTimeout(prep, 300);
+  setJourneyControls(false);
+
+  const journeyBounds = L.latLngBounds(stations.map((s) => s.latlng));
 
   function openJourney() {
     if (opened) return;
@@ -306,13 +303,25 @@
       section.classList.remove('j2-locked', 'j2-gate-ready');
       section.classList.add('j2-open');
     }
+    setJourneyControls(true);
+    timelineEl?.firstElementChild?.focus({ preventScroll: true });
+    map.invalidateSize();
+    if (reducedMotion.matches) {
+      goTo(0);
+      basemap.addTo(map);
+      return;
+    }
+
+    map.fitBounds(journeyBounds, { padding: [80, 80], maxZoom: 4, animate: false });
+    basemap.addTo(map);
     // Keep Leaflet in step with the expanding band, then fly in.
     const t0 = performance.now();
     (function settle() {
       map.invalidateSize();
-      if (performance.now() - t0 < 1000) requestAnimationFrame(settle);
+      if (!opened) return;
+      if (performance.now() - t0 < 930) requestAnimationFrame(settle);
+      else goTo(0);
     })();
-    setTimeout(() => { map.invalidateSize(); goTo(0); }, 660);
   }
 
   // Collapse back to the gate when the visitor scrolls away, so the
@@ -321,6 +330,9 @@
   function lockJourney() {
     opened = false;
     navToken++; // void any pending moveend reveal
+    map.stop();
+    basemap.remove();
+    setJourneyControls(false);
     active = -1;
     stations.forEach((s) => s.el.classList.remove('is-shown'));
     setActiveMarker(-1);
@@ -331,7 +343,6 @@
     }
   }
 
-  const startBtn = section ? section.querySelector('.journey2-gate-start') : null;
   if (startBtn) startBtn.addEventListener('click', openJourney);
 
   if (section) {

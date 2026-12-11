@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhD Research Plan — Shuhao Li</title>
+  <meta name="description" content="Four doctoral projects on AlphaEarth, neighbourhood heatwave forecasting, heat exposure and future adaptation at Cardiff University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Cormorant+SC:wght@300;400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+  <script src="./assets/js/page-transition.js"></script>
+</head>
+<body class="research-page">
+  <nav class="pw-nav">
+    <a class="pw-nav-logo" href="./index.html">Shuhao&nbsp;Li</a>
+    <div class="pw-nav-links">
+      <a class="pw-nav-link" href="./index.html" data-i18n-en="Home" data-i18n-zh="首页">Home</a>
+      <a class="pw-nav-link" href="./about.html" data-i18n-en="About" data-i18n-zh="关于">About</a>
+      <a class="pw-nav-link is-active" href="./research.html" data-i18n-en="Research" data-i18n-zh="研究">Research</a>
+      <a class="pw-nav-link" href="./projects.html" data-i18n-en="Projects" data-i18n-zh="项目">Projects</a>
+      <a class="pw-nav-link" href="./publications.html" data-i18n-en="Publications" data-i18n-zh="论著">Publications</a>
+      <a class="pw-nav-link" href="./CV.html" data-i18n-en="CV" data-i18n-zh="简历">CV</a>
+    </div>
+    <span class="pw-nav-divider"></span>
+  </nav>
+
+  <main class="research-wrapper phd-detail">
+    <header class="phd-detail-header">
+      <a class="phd-text-link phd-overview-back" href="./research.html#phd-research-title"
+         data-i18n-en="← Research overview" data-i18n-zh="← 返回研究概览">← Research overview</a>
+      <p class="research-affiliation"
+         data-i18n-en="PhD research plan · Cardiff University"
+         data-i18n-zh="博士研究计划 · 卡迪夫大学">PhD research plan · Cardiff University</p>
+      <h1 class="section-title"
+          data-i18n-en="Multi-scale GeoAI for Urban Heat Risk across Weather and Climate Timescales"
+          data-i18n-zh="跨天气与气候时间尺度的城市热风险多尺度 GeoAI 研究">
+        Multi-scale GeoAI for Urban Heat Risk across Weather and Climate Timescales
+      </h1>
+      <p class="research-section-copy"
+         data-i18n-en="I will use weather station observations, satellite data and information on where people live and travel to study urban heat risk from the next few days to the coming decades. The research starts in London and will extend to other cities where comparable observations are available."
+         data-i18n-zh="我计划结合气象站观测、卫星数据和居民居住与出行信息，研究从未来几天到数十年的城市热风险。研究从伦敦开始，在具备可比观测条件时扩展到其他城市。">
+        I will use weather station observations, satellite data and information on
+        where people live and travel to study urban heat risk from the next few days
+        to the coming decades. The research starts in London and will extend to
+        other cities where comparable observations are available.
+      </p>
+      <a class="phd-text-link" href="#phd-framework"
+         data-i18n-en="See the four-year framework" data-i18n-zh="查看四年研究框架">See the four-year framework</a>
+    </header>
+
+    <nav class="research-section" aria-labelledby="phd-objectives-title">
+      <h2 class="research-section-title" id="phd-objectives-title"
+          data-i18n-en="Research objectives" data-i18n-zh="研究目标">Research objectives</h2>
+      <div class="phd-detail-index">
+        <a href="#wp1"><span class="phd-code" data-i18n-en="Objective 1" data-i18n-zh="目标 1">Objective 1</span><span data-i18n-en="AlphaEarth and air temperature" data-i18n-zh="AlphaEarth 与气温估计">AlphaEarth and air temperature</span></a>
+        <a href="#wp2"><span class="phd-code" data-i18n-en="Objective 2" data-i18n-zh="目标 2">Objective 2</span><span data-i18n-en="Neighbourhood forecasts" data-i18n-zh="街区热浪预报">Neighbourhood forecasts</span></a>
+        <a href="#wp3"><span class="phd-code" data-i18n-en="Objective 3" data-i18n-zh="目标 3">Objective 3</span><span data-i18n-en="Exposure and access to cooling" data-i18n-zh="热暴露与降温可达性">Exposure and access to cooling</span></a>
+        <a href="#wp4"><span class="phd-code" data-i18n-en="Objective 4" data-i18n-zh="目标 4">Objective 4</span><span data-i18n-en="Future heat and adaptation" data-i18n-zh="未来热浪与适应情景">Future heat and adaptation</span></a>
+      </div>
+    </nav>
+
+    <section class="research-section phd-detail-framework" id="phd-framework" aria-labelledby="phd-framework-title">
+      <div>
+        <h2 class="research-section-title" id="phd-framework-title"
+            data-i18n-en="How the objectives connect" data-i18n-zh="四个目标如何衔接">How the objectives connect</h2>
+        <p class="research-section-copy"
+           data-i18n-en="The AlphaEarth evaluation informs which land features enter neighbourhood heatwave forecasts. Temperature fields then support estimates of exposure at home and during daily travel. The final objective tests whether the forecast model’s spatial relationships transfer to climate projections and uses the exposure measures to compare future adaptation scenarios."
+           data-i18n-zh="AlphaEarth 的评估结果将用于筛选街区热浪预报的地表特征。预报得到的气温场用于估计居民在家和出行时的热暴露。最后一个目标检验预报模型学到的空间关系能否用于气候情景，并用热暴露指标比较未来适应方案。">
+          The AlphaEarth evaluation informs which land features enter neighbourhood
+          heatwave forecasts. Temperature fields then support estimates of exposure
+          at home and during daily travel. The final objective tests whether the
+          forecast model’s spatial relationships transfer to climate projections
+          and uses the exposure measures to compare future adaptation scenarios.
+        </p>
+      </div>
+      <figure class="phd-figure">
+        <img src="./assets/fig/research/phd-research-framework.png" width="1086" height="1448"
+             alt="The four-year framework links AlphaEarth evaluation, neighbourhood heatwave forecasting, heat exposure and future urban adaptation."
+             data-i18n-attr-en="alt:The four-year framework links AlphaEarth evaluation, neighbourhood heatwave forecasting, heat exposure and future urban adaptation."
+             data-i18n-attr-zh="alt:四年框架连接 AlphaEarth 评估、街区热浪预报、热暴露分析和未来城市适应情景。"
+             loading="lazy" decoding="async" />
+        <figcaption>
+          <span id="phd-framework-caption" data-figure-title data-i18n-en="Four-year research framework" data-i18n-zh="四年博士研究框架">Four-year research framework</span>
+          <button class="phd-text-link phd-figure-enlarge" type="button" id="phd-framework-enlarge"
+                  aria-haspopup="dialog" aria-controls="phd-figure-dialog" aria-labelledby="phd-framework-enlarge phd-framework-caption"
+                  data-i18n-en="Enlarge figure" data-i18n-zh="放大查看">Enlarge figure</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section phd-detail-project" id="wp1" aria-labelledby="wp1-title">
+      <span class="phd-code" data-i18n-en="Objective 1" data-i18n-zh="目标 1">Objective 1</span>
+      <h2 class="research-section-title" id="wp1-title"
+          data-i18n-en="Estimating air temperature with AlphaEarth"
+          data-i18n-zh="AlphaEarth 与热浪气温估计">Estimating air temperature with AlphaEarth</h2>
+      <p class="research-section-copy"
+         data-i18n-en="How much do annual AlphaEarth Foundations (AEF) embeddings improve estimates of hourly air temperature during heatwaves? The first comparison uses station records from Greater London for 21–28 July 2019 and 10–25 July 2022, with non-heatwave periods from the same summers. Weather Observations Website (WOW) stations supply the measurements, with independent reference stations used where available."
+         data-i18n-zh="年度 AlphaEarth Foundations（AEF）嵌入能在多大程度上改善热浪期间的小时气温估计？初步研究使用大伦敦 2019 年 7 月 21—28 日、2022 年 7 月 10—25 日的站点记录，以及同年夏季的非热浪时段。观测来自英国气象观测网站（WOW），有条件时使用独立参考站复核。">
+        How much do annual AlphaEarth Foundations (AEF) embeddings improve estimates
+        of hourly air temperature during heatwaves? The first comparison uses
+        station records from Greater London for 21–28 July 2019 and 10–25 July 2022,
+        with non-heatwave periods from the same summers. Weather Observations Website
+        (WOW) stations supply the measurements, with independent reference stations
+        used where available.
+      </p>
+
+      <h3 class="phd-method-title"
+          data-i18n-en="Two first-year studies" data-i18n-zh="第一年的两项研究">Two first-year studies</h3>
+      <ol class="phd-year-studies">
+        <li>
+          <h4 data-i18n-en="London estimates and AEF comparison" data-i18n-zh="伦敦气温估计与 AEF 对比">London estimates and AEF comparison</h4>
+          <p class="research-section-copy"
+             data-i18n-en="Compare weather alone, weather plus conventional land variables, weather plus AEF, and all inputs together. Within ridge regression, random forest and XGBoost, use the same stations, hours and data splits. Comparing all inputs with weather and conventional land variables isolates the contribution of AEF."
+             data-i18n-zh="四组输入分别为仅气象、气象加常规地表变量、气象加 AEF，以及三类输入同时使用。分别在岭回归、随机森林和 XGBoost 中使用相同的站点、小时和数据划分。用全输入模型与使用气象和常规地表变量的模型对比，估计 AEF 带来的增量。">
+            Compare weather alone, weather plus conventional land variables,
+            weather plus AEF, and all inputs together. Within ridge regression,
+            random forest and XGBoost, use the same stations, hours and data splits.
+            Comparing all inputs with weather and conventional land variables
+            isolates the contribution of AEF.
+          </p>
+        </li>
+        <li>
+          <h4 data-i18n-en="Generalisation and limits" data-i18n-zh="泛化与适用范围">Generalisation and limits</h4>
+          <p class="research-section-copy"
+             data-i18n-en="Hold out entire stations and heatwave periods. Compare mean absolute error and bias by event and time of day, and test how these results change with station density and the neighbourhood size used to summarise AEF. Repeat in a second UK city if suitable observations are available."
+             data-i18n-zh="以单个气象站和完整热浪时段为单位做留出测试，按事件及昼夜比较平均绝对误差与偏差。检验站点密度和 AEF 邻域汇总尺度对结果的影响。若具备合适观测，则在第二座英国城市复核。">
+            Hold out entire stations and heatwave periods. Compare mean absolute error
+            and bias by event and time of day, and test how these results change with
+            station density and the neighbourhood size used to summarise AEF. Repeat
+            in a second UK city if suitable observations are available.
+          </p>
+        </li>
+      </ol>
+      <figure class="phd-figure phd-method-figure">
+        <img src="./assets/fig/research/phd-year-one-methods.png" width="1672" height="941"
+             alt="First-year methods match observations, compare four input sets, hold out stations and events, and assess errors across places and times."
+             data-i18n-attr-en="alt:First-year methods match observations, compare four input sets, hold out stations and events, and assess errors across places and times."
+             data-i18n-attr-zh="alt:第一年研究方法包括匹配气象站观测、对比四组输入、留出站点与事件，以及分时间和地点评估误差。"
+             loading="lazy" decoding="async" />
+        <figcaption>
+          <span id="phd-method-caption" data-figure-title data-i18n-en="First-year methods for hourly air-temperature estimation"
+                data-i18n-zh="第一年小时气温估计的方法框架">First-year methods for hourly air-temperature estimation</span>
+          <button class="phd-text-link phd-figure-enlarge" type="button" id="phd-method-enlarge"
+                  aria-haspopup="dialog" aria-controls="phd-figure-dialog" aria-labelledby="phd-method-enlarge phd-method-caption"
+                  data-i18n-en="Enlarge figure" data-i18n-zh="放大查看">Enlarge figure</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section phd-detail-project" id="wp2" aria-labelledby="wp2-title">
+      <span class="phd-code" data-i18n-en="Objective 2" data-i18n-zh="目标 2">Objective 2</span>
+      <h2 class="research-section-title" id="wp2-title"
+          data-i18n-en="Neighbourhood heatwave forecasting"
+          data-i18n-zh="街区尺度热浪预报">Neighbourhood heatwave forecasting</h2>
+      <p class="research-section-copy"
+         data-i18n-en="I will test whether regional forecasts can resolve temperature differences between neighbourhoods one to seven days ahead. The planned spatiotemporal convolutional model (ST-CNN) combines past weather and numerical forecasts with local information about buildings, vegetation and terrain. AEF will be included if the tests in Objective 1 show it adds useful information at withheld sites or events."
+         data-i18n-zh="我将检验能否利用区域天气预报，提前 1 至 7 天预测街区之间的气温差异。拟采用时空卷积模型（ST-CNN），将历史天气与数值预报结合建筑、植被和地形信息。若目标 1 的留出测试表明 AEF 提供额外信息，将把它纳入模型。">
+        I will test whether regional forecasts can resolve temperature differences
+        between neighbourhoods one to seven days ahead. The planned spatiotemporal
+        convolutional model (ST-CNN) combines past weather and numerical forecasts
+        with local information about buildings, vegetation and terrain. AEF will be
+        included if the tests in Objective 1 show it adds useful information at withheld
+        sites or events.
+      </p>
+      <p class="research-section-copy"
+         data-i18n-en="I aim to map daytime maxima and overnight minima on a 100 m grid and estimate heatwave onset, intensity and duration with uncertainty. Station records will be used to test how well the forecasts identify the hottest neighbourhoods, particularly on hot afternoons and the following nights."
+         data-i18n-zh="目标是在 100 米网格上给出白天最高气温和夜间最低气温，并估计热浪开始时间、强度、持续时间及不确定性。将用站点记录验证预报能否识别最热街区，重点检查高温下午及随后的夜间。">
+        I aim to map daytime maxima and overnight minima on a 100 m grid and estimate
+        heatwave onset, intensity and duration with uncertainty. Station records
+        will be used to test how well the forecasts identify the hottest
+        neighbourhoods, particularly on hot afternoons and the following nights.
+      </p>
+    </section>
+
+    <section class="research-section phd-detail-project" id="wp3" aria-labelledby="wp3-title">
+      <span class="phd-code" data-i18n-en="Objective 3" data-i18n-zh="目标 3">Objective 3</span>
+      <h2 class="research-section-title" id="wp3-title"
+          data-i18n-en="Heat exposure and access to cooling"
+          data-i18n-zh="热暴露与降温空间可达性">Heat exposure and access to cooling</h2>
+      <p class="research-section-copy"
+         data-i18n-en="I will combine hourly temperature fields with information about where people live, work and travel. Comparing home-based estimates with mobility-based exposure can show which neighbourhoods move up or down in priority once the places people spend the hottest hours are taken into account."
+         data-i18n-zh="我将把逐小时气温场与居民的居住、工作和出行地点结合。对比基于居住地和基于日常出行的暴露估计，可以看出考虑人们在最炎热时段的实际活动地点后，哪些街区的支持优先级会改变。">
+        I will combine hourly temperature fields with information about where
+        people live, work and travel. Comparing home-based estimates with
+        mobility-based exposure can show which neighbourhoods move up or down
+        in priority once the places people spend the hottest hours are taken
+        into account.
+      </p>
+      <p class="research-section-copy"
+         data-i18n-en="Housing conditions, age, income, disability and the opening hours and accessibility of cool spaces will help identify barriers to relief. A Bayesian spatiotemporal model is planned to examine vulnerability. Where suitable health records are available, a distributed lag non-linear model can examine how heat-related outcomes vary over subsequent hours or days."
+         data-i18n-zh="将结合住房条件、年龄、收入、残障状况，以及降温空间的开放时段和可达性来识别降温障碍。计划用贝叶斯时空模型分析脆弱性。若具备合适的健康记录，可采用分布滞后非线性模型，查看相关健康结局在暴露后如何随时间变化。">
+        Housing conditions, age, income, disability and the opening hours and
+        accessibility of cool spaces will help identify barriers to relief.
+        A Bayesian spatiotemporal model is planned to examine vulnerability.
+        Where suitable health records are available, a distributed lag non-linear
+        model can examine how heat-related outcomes vary over subsequent hours or days.
+      </p>
+    </section>
+
+    <section class="research-section phd-detail-project" id="wp4" aria-labelledby="wp4-title">
+      <span class="phd-code" data-i18n-en="Objective 4" data-i18n-zh="目标 4">Objective 4</span>
+      <h2 class="research-section-title" id="wp4-title"
+          data-i18n-en="Future heatwaves and urban adaptation"
+          data-i18n-zh="未来热浪与城市适应情景">Future heatwaves and urban adaptation</h2>
+      <p class="research-section-copy"
+         data-i18n-en="I will compare shared and separately trained spatial models against historical climate simulations to test whether the local relationships learned in Objective 2 hold at climate timescales. The proposed scenarios use UK Climate Projections ensembles for the 2030s to the 2070s."
+         data-i18n-zh="我将用历史气候模拟比较共享与独立训练的空间模型，检验目标 2 学到的局地关系能否用于气候时间尺度。拟使用英国气候情景集合，研究 2030 年代至 2070 年代的热浪。">
+        I will compare shared and separately trained spatial models against historical
+        climate simulations to test whether the local relationships learned in Objective 2
+        hold at climate timescales. The proposed scenarios use UK Climate Projections
+        ensembles for the 2030s to the 2070s.
+      </p>
+      <p class="research-section-copy"
+         data-i18n-en="Within the same climate conditions, compare present-day land cover with changes to tree cover, paving or roofs. I will assess differences in daytime peaks, hot nights and heatwave duration, then apply the exposure measures from Objective 3 to examine which neighbourhoods could benefit."
+         data-i18n-zh="在相同气候条件下，对比现状地表与改变树冠、铺装或屋顶的情景，评估白天气温峰值、炎热夜晚和热浪持续时间的差异。随后用目标 3 的暴露指标评估哪些街区可能获益。">
+        Within the same climate conditions, compare present-day land cover with
+        changes to tree cover, paving or roofs. I will assess differences in daytime
+        peaks, hot nights and heatwave duration, then apply the exposure measures
+        from Objective 3 to examine which neighbourhoods could benefit.
+      </p>
+    </section>
+
+    <div class="research-foot-links">
+      <a href="./research.html#phd-research-title"
+         data-i18n-en="← Research overview" data-i18n-zh="← 返回研究概览">← Research overview</a>
+      <a href="./research.html#research-themes-title"
+         data-i18n-en="Explore research themes →" data-i18n-zh="浏览研究主题 →">Explore research themes →</a>
+    </div>
+  </main>
+
+  <dialog class="phd-figure-dialog" id="phd-figure-dialog" aria-labelledby="phd-figure-dialog-title">
+    <header class="phd-figure-toolbar">
+      <h2 id="phd-figure-dialog-title"></h2>
+      <button class="phd-figure-dismiss" type="button" autofocus
+              data-i18n-en="Close" data-i18n-zh="关闭">Close</button>
+    </header>
+    <div class="phd-figure-scroll" role="region" tabindex="0" aria-label="Full-size image"
+         data-i18n-attr-en="aria-label:Full-size image" data-i18n-attr-zh="aria-label:原尺寸图片">
+      <img alt="" />
+    </div>
+  </dialog>
+
+  <footer class="pw-footer" data-i18n-en="© 2025 Shuhao Li" data-i18n-zh="© 2025 李书昊">© 2025 Shuhao Li</footer>
+  <script src="./assets/js/i18n.js" defer></script>
+  <script src="./assets/js/phd-figures.js" defer></script>
+</body>
+</html>
