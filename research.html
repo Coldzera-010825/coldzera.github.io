@@ -12,12 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Cormorant+SC:wght@300;400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- Design system -->
-  <link rel="stylesheet" href="./assets/css/design-system.css" />
+  <link rel="stylesheet" href="./assets/css/design-system.css?v=research2" />
 
   <!-- Page transition curtain (must run before body paints to avoid flash) -->
   <script src="./assets/js/page-transition.js"></script>
 </head>
-<body class="research-page">
+<body class="research-page research-overview">
 
   <!-- Nav -->
   <nav class="pw-nav">
@@ -63,18 +63,18 @@
         <p class="research-affiliation"
            data-i18n-en="Cardiff University · Earth Sciences"
            data-i18n-zh="卡迪夫大学 · 地球科学">Cardiff University · Earth Sciences</p>
+        <p class="research-dates" data-i18n-en="2026 – Present" data-i18n-zh="2026 年至今">2026 – Present</p>
       </div>
       <div>
+        <h3 data-i18n-en="How does daily travel change heat exposure?"
+            data-i18n-zh="日常出行如何改变人们的热暴露？">How does daily travel change heat exposure?</h3>
         <p class="research-section-copy"
-           data-i18n-en="My doctoral research uses GeoAI to connect neighbourhood heatwave forecasts with daily travel and future climate scenarios. Starting in London, I study how these patterns shape heat exposure and where urban adaptation could help."
-           data-i18n-zh="我的博士研究使用 GeoAI 将街区热浪预报与日常出行和未来气候情景相结合。我从伦敦出发，研究这些因素如何影响热暴露，以及哪些街区可通过城市适应措施降低风险。">
-          My doctoral research uses GeoAI to connect neighbourhood heatwave
-          forecasts with daily travel and future climate scenarios. Starting in
-          London, I study how these patterns shape heat exposure and where urban
-          adaptation could help.
+           data-i18n-en="Starting in London, I use GeoAI to forecast heatwaves at neighbourhood scale and compare exposure at home with exposure during daily journeys. I also study where urban adaptation could reduce exposure as the climate changes."
+           data-i18n-zh="我以伦敦为起点，运用地理空间人工智能（GeoAI）预报街区尺度的热浪，比较人们在家中和日常出行时的热暴露，并研究在未来气候情景下，哪些街区能通过城市适应措施降低热暴露。">
+          Starting in London, I use GeoAI to forecast heatwaves at neighbourhood scale and compare exposure at home with exposure during daily journeys. I also study where urban adaptation could reduce exposure as the climate changes.
         </p>
         <a class="research-feature-link" href="./phd-research.html">
-          <span data-i18n-en="View details" data-i18n-zh="查看详情">View details</span>
+          <span data-i18n-en="Explore my PhD research" data-i18n-zh="查看博士研究计划">Explore my PhD research</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -86,22 +86,23 @@
       <article class="research-feature" aria-labelledby="heatline-title">
         <div class="research-feature-copy">
           <h3 id="heatline-title">Heatline</h3>
-          <p class="research-feature-subtitle"
-             data-i18n-en="Extreme Events Atlas"
-             data-i18n-zh="极端事件图谱">Extreme Events Atlas</p>
+          <p class="research-feature-subtitle" data-i18n-en="Extreme Events Atlas · 8 cities"
+             data-i18n-zh="极端事件图谱 · 8 座城市">Extreme Events Atlas · 8 cities</p>
           <p class="research-section-copy"
-             data-i18n-en="Our team built Heatline to revisit historical heatwaves across eight cities. The atlas connects city-wide heat maps with analyses of residential exposure, pedestrian heat stress and shade scenarios. Its AI assistant, Atlas, helps users open map layers, compare weather stations and run analyses by asking questions."
-             data-i18n-zh="我们团队开发了 Heatline，用来回看八个城市的历史热浪。图谱连接城市热环境地图、居民热暴露、行人热应激和遮荫情景分析。用户可通过自然语言向 AI 助手 Atlas 查询地图图层、比较气象站或运行分析。">
-            Our team built Heatline to revisit historical heatwaves across eight cities.
-            The atlas connects city-wide heat maps with analyses of residential exposure,
-            pedestrian heat stress and shade scenarios. Its AI assistant, Atlas, helps
-            users open map layers, compare weather stations and run analyses by asking
-            questions.
+             data-i18n-en="Our team built Heatline to study historical heatwaves. With Atlas, its AI assistant, researchers can map residential exposure, assess pedestrian heat stress using UTCI and test how shade could improve walking conditions."
+             data-i18n-zh="我们开发了 Heatline，帮助研究者回看历史热浪。研究者可以通过 AI 助手 Atlas 分析居民热暴露，使用通用热气候指数（UTCI）评估行人热应激，并模拟增加遮荫对步行环境的影响。">
+            Our team built Heatline to study historical heatwaves. With Atlas, its AI assistant, researchers can map residential exposure, assess pedestrian heat stress using UTCI and test how shade could improve walking conditions.
           </p>
-          <a class="research-feature-link" href="https://heatline-atlas.abrdns.com/" target="_blank" rel="noopener">
-            <span data-i18n-en="Explore Heatline" data-i18n-zh="探索 Heatline">Explore Heatline</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="research-feature-actions">
+            <a class="research-feature-link" href="https://heatline-atlas.abrdns.com/" target="_blank" rel="noopener">
+              <span data-i18n-en="Explore Heatline" data-i18n-zh="探索 Heatline">Explore Heatline</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="research-methods" href="https://heatline-atlas.abrdns.com/methods.html" target="_blank" rel="noopener">
+              <span data-i18n-en="Data &amp; Methods" data-i18n-zh="数据与方法">Data &amp; Methods</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
         <figure class="research-feature-preview">
           <img src="./assets/fig/research/heatline-london.jpg" width="1280" height="720"
@@ -114,6 +115,7 @@
         </figure>
       </article>
       <p class="research-platform-related">
+        <span data-i18n-en="Related platform" data-i18n-zh="相关平台">Related platform</span>
         <a href="./terraheat/" target="_blank" rel="noopener"
            data-i18n-en="TerraHeat · Global Heat Observatory ↗"
            data-i18n-zh="TerraHeat · 全球热场观测 ↗">TerraHeat · Global Heat Observatory ↗</a>
@@ -147,6 +149,6 @@
 
   <!-- Scripts -->
   <script src="./assets/js/i18n.js" defer></script>
-  <script src="./assets/js/research-modal.js" defer></script>
+  <script src="./assets/js/research-modal.js?v=research2" defer></script>
 </body>
 </html>

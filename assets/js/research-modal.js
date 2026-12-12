@@ -203,7 +203,9 @@
   const grid = document.getElementById('research-grid');
   if (!grid) return;
 
-  THEMES.forEach((theme) => {
+  THEMES.forEach((theme, index) => {
+    const item = document.createElement('div');
+    item.className = 'research-theme';
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'research-box';
@@ -211,17 +213,35 @@
     card.setAttribute('aria-haspopup', 'dialog');
     card.innerHTML = `
       <span class="research-box-visual" aria-hidden="true">${renderVisual(theme)}</span>
-      <span class="research-box-cue" aria-hidden="true"
-            data-i18n-en="Open&nbsp;→" data-i18n-zh="展开&nbsp;→"
-            data-i18n-html>${pick('Open\u00A0→', '展开\u00A0→')}</span>
       <span class="research-box-meta">
+        <span class="research-box-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
         <span class="research-box-title"
               data-i18n-en="${attr(theme.title)}"
               data-i18n-zh="${attr(theme.titleZh)}">${pick(theme.title, theme.titleZh)}</span>
+        <span class="research-box-cue" aria-hidden="true">→</span>
       </span>
     `;
     card.addEventListener('click', () => openModal(theme, card));
-    grid.appendChild(card);
+
+    // Keep deep links separate from the button that opens the theme dialog.
+    const links = document.createElement('div');
+    links.className = 'research-objectives';
+    links.innerHTML = `<span data-i18n-en="PhD research" data-i18n-zh="博士研究">${pick('PhD research', '博士研究')}</span>`;
+    for (const id of theme.doctoral.projects) {
+      const project = PHD_PROJECTS[id];
+      const link = document.createElement('a');
+      link.href = './phd-research.html#' + id;
+      for (const language of ['en', 'zh']) {
+        const full = project[language];
+        link.setAttribute('data-i18n-' + language, full.split(' · ')[0]);
+        link.setAttribute('data-i18n-attr-' + language, 'aria-label:' + full);
+      }
+      link.textContent = pick(link.dataset.i18nEn, link.dataset.i18nZh);
+      link.setAttribute('aria-label', pick(project.en, project.zh));
+      links.appendChild(link);
+    }
+    item.append(card, links);
+    grid.appendChild(item);
   });
 
   /* ---- Modal mechanics (FLIP) ---- */
@@ -231,7 +251,8 @@
   function openModal(theme, cardEl) {
     if (activeCard) return;
     activeCard = cardEl;
-    const r = cardEl.getBoundingClientRect();
+    const preview = cardEl.querySelector('.research-box-visual');
+    const r = preview.getBoundingClientRect();
     let closing = false;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -343,7 +364,7 @@
       visual.style.opacity = '1';
       overlay.classList.remove('is-open');
 
-      const cardBounds = cardEl.getBoundingClientRect();
+      const cardBounds = preview.getBoundingClientRect();
       frame.classList.remove('is-full');
       frame.style.top = cardBounds.top + 'px';
       frame.style.left = cardBounds.left + 'px';
