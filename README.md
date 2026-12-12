@@ -8,7 +8,7 @@ Research focus: **geospatial data science, urban sustainability, and social equi
 ## Site map
 
 - **Home** (`index.html`) — Hero with a rotating procedural Earth (Three.js) and four life-points marked
-- **About** (`about.html`) — Four research-theme cards that expand into fullscreen modals, plus a Leaflet map of education / work anchors (Ganzhou → Bristol → Wenzhou → Beijing)
+- **About** (`about.html`) — Academic background and [Map notes](./about.html#journey-section), a five-city journey with six locations and separate views of the Hongqi and Sanjiang campuses.
 - **Projects** (`projects.html`) — Seven projects in an Embla carousel
 - **Publications** (`publications.html`) — Year-grouped list with DOI links
 - **CV** (`CV.html`) — Embedded PDF + download
@@ -21,7 +21,7 @@ Research focus: **geospatial data science, urban sustainability, and social equi
 | Styling | Hand-written CSS — OKLCH design tokens, fluid `clamp()` typography, `@media` mobile overrides |
 | Type | Google Fonts: Playfair Display (display serif), Cormorant SC (small-caps eyebrow), Space Grotesk (body) |
 | JS | Vanilla — IIFE modules; no bundler, no framework |
-| Visuals | **Three.js 0.158** (Hero globe) · **Leaflet 1.9 + OpenStreetMap** (bio map) · **Embla Carousel 8** (projects) |
+| Visuals | **Three.js 0.158** (Hero globe) · **WebGL / Canvas** ([journey map sources](./assets/fig/journey/README.txt)) · **Embla Carousel 8** (projects) |
 | Deployment | GitHub Pages |
 
 Design language is borrowed from [yc-lin.com](https://yc-lin.com) (Sea-level, Climate and Data Science Lab, CityU SEE).

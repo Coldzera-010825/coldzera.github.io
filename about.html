@@ -11,11 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Cormorant+SC:wght@300;400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
   <!-- Design system -->
-  <link rel="stylesheet" href="./assets/css/design-system.css" />
+  <link rel="stylesheet" href="./assets/css/design-system.css?v=journey2" />
 
   <!-- Page transition curtain (must run before body paints to avoid flash) -->
   <script src="./assets/js/page-transition.js"></script>
@@ -203,202 +200,76 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       Where I've been — full-bleed story map
-       Semi-transparent place cards float over the map,
-       anchored beside each real location; they fade in
-       gently as you travel between coordinates.
-       ==================================================== -->
-  <section class="journey2" id="journey-section">
-    <div class="journey2-head">
-      <p class="journey2-eyebrow"
-         data-i18n-en="Where I've been" data-i18n-zh="走过的地方">Where I've been</p>
-      <h2 class="journey2-title" data-i18n-html
-          data-i18n-en="A field-book of the places<br/>that shaped this path"
-          data-i18n-zh="一本记录这条路上<br/>每一处地点的手记">
-        A field-book of the places<br/>that shaped this path
-      </h2>
-      <p class="journey2-lede"
-         data-i18n-en="Five places trace my journey from growing up in Wenzhou to studying GIS in Ganzhou and data science in Bristol, working in Beijing, and now pursuing my PhD in Cardiff."
-         data-i18n-zh="五个地点串起我的经历，从温州长大，到赣州学习 GIS、在布里斯托学习数据科学，再到北京工作，如今在卡迪夫攻读博士。">
-        Five places trace my journey from growing up in Wenzhou to studying GIS
-        in Ganzhou and data science in Bristol, working in Beijing, and now
-        pursuing my PhD in Cardiff.
-      </p>
-    </div>
-
-    <div class="journey2-map-wrap">
-      <div class="journey2-map" id="bio-map" role="region" aria-label="Journey map"
-           data-i18n-attr-en="aria-label:Journey map"
-           data-i18n-attr-zh="aria-label:旅程地图"></div>
-
-      <!-- Floating place cards (anchored to markers by bio-map.js) -->
-      <div class="journey2-stations" id="journey2-stations">
-
-        <article class="journey2-station" data-lat="27.99" data-lng="120.70" data-zoom="7" id="st-wenzhou">
-          <div class="journey2-card">
-            <div class="journey2-card-body">
-              <span class="journey2-num">01</span>
-              <h3 class="journey2-place" data-i18n-en="Wenzhou" data-i18n-zh="温州">Wenzhou</h3>
-              <p class="journey2-period" data-i18n-en="Hometown · Zhejiang, China" data-i18n-zh="故乡 · 中国浙江">Hometown · Zhejiang, China</p>
-              <p class="journey2-prose"
-                 data-i18n-en="The coastal city where I grew up: river deltas, mountains stepping down into the sea, and a culture of restless, small-trader pragmatism. Most of my earliest curiosity about how places work—how land, water and people interlock—started here."
-                 data-i18n-zh="我长大的海滨城市：江河入海、群山含海，以及一种永不停歇、小商小贩的务实气质。我最早对“地方如何运转”的好奇，都从这里开始。">
-                The coastal city where I grew up: river deltas, mountains
-                stepping down into the sea, and a culture of restless,
-                small-trader pragmatism. Most of my earliest curiosity about
-                how places work—how land, water and people interlock—started here.
-              </p>
+  <section id="journey-section" aria-label="Map notes" data-i18n-attr-en="aria-label:Map notes" data-i18n-attr-zh="aria-label:地图手记">
+    <template id="journey-template">
+      <link rel="stylesheet" href="./assets/css/journey.css">
+      <section class="hero" aria-labelledby="title">
+      <div class="wrap layout">
+        <div class="spread">
+          <article class="story" id="note">
+            <div class="rubric">
+              <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="M13 .5v4m0 17v4M.5 13h4m17 0h4M7 19l3.6-8.4L19 7l-3.6 8.4Z"/><path fill="currentColor" d="M10.6 10.6 19 7l-3.6 8.4Z"/></svg>
+              <span data-en="Map notes" data-zh="地图手记">Map notes</span><span id="edition" hidden></span>
             </div>
-            <div class="journey2-card-photos">
-              <div class="journey2-frame">
-                <figure><img src="./assets/fig/journey/wenzhou-1.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/wenzhou-2.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/wenzhou-3.jpg" alt="" loading="lazy"/></figure>
+            <button id="close-note" aria-label="Hide note" hidden>×</button><h2 id="title" tabindex="-1">From Wenzhou <br>to <em>Cardiff.</em></h2>
+            <p id="period" hidden></p>
+            <div id="memory" hidden><h3 id="place-name"></h3><p id="address"></p><div id="album"></div><input hidden type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" id="files"><p class="privacy" data-en="No upload. Photos clear on refresh." data-zh="仅本机预览，不会上传，刷新后清空。">No upload. Photos clear on refresh.</p><div id="upload-error" role="alert"></div></div><p id="prose" class="hero__lead">I grew up between the mountains and the sea in Wenzhou. Today, I study how heat affects urban neighbourhoods at Cardiff University.</p>
+            <div class="actions">
+              <button type="button" id="begin" class="btn btn--primary">
+                <span data-en="Begin my journey" data-zh="开始我的旅程">Begin my journey</span>
+                <svg class="m-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h29m-7-7 7 7-7 7"/></svg>
+              </button>
+              <div id="pager" hidden>
+                <button class="step btn" type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H3m7-7-7 7 7 7"/></svg><span></span></button>
+                <button class="step btn" type="button" id="next"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h29m-7-7 7 7-7 7"/></svg></button>
               </div>
-              <div class="journey2-frame-dots"></div>
+            </div>
+            <p class="sr" id="announce" role="status" aria-live="polite" aria-atomic="true"></p>
+          </article>
+          <div class="atlas" role="group" aria-label="Journey map">
+            <div class="chart">
+              <div id="lens">
+                <canvas id="surface" aria-hidden="true"></canvas>
+              </div>
+              <div id="local" aria-hidden="true"><div id="sheet"></div></div><canvas id="traces" aria-hidden="true"></canvas>
+              <div id="surface-input" tabindex="0" role="group" aria-label="Globe. Drag or use the arrow keys to rotate."></div>
+              <p id="map-error" hidden role="status"></p><div id="markers"></div><div id="spots"></div><div id="campus" hidden></div>
+              <div id="resize-map" hidden>
+                <button id="plus" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h24m-7-7v14"/></svg></button>
+                <button id="minus" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h24"/></svg></button>
+              </div>
+            </div>
+            <div class="tools">
+              <div id="explore">
+                <button id="spin" type="button" aria-label="Pause rotation">
+                  <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.4"/></svg>
+                  <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6z" fill="currentColor"/></svg>
+                </button>
+                <span data-en="Drag to rotate or select a city" data-zh="拖动地球，或点选城市">Drag to rotate or select a city</span>
+                <button id="reset" type="button" hidden aria-label="Show all five cities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+              </div>
+              <div id="read-tools" hidden>
+                <button id="back" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h28"/></svg><span data-en="Back to globe" data-zh="返回地球全览">Back to globe</span></button>
+                <span id="coordinates"></span>
+              </div>
             </div>
           </div>
-        </article>
-
-        <article class="journey2-station" data-lat="25.83" data-lng="114.94" data-zoom="7" id="st-ganzhou">
-          <div class="journey2-card">
-            <div class="journey2-card-body">
-              <span class="journey2-num">02</span>
-              <h3 class="journey2-place" data-i18n-en="Ganzhou" data-i18n-zh="赣州">Ganzhou</h3>
-              <p class="journey2-period" data-i18n-en="2019 – 2023 · B.Sc. GIS, JXUST" data-i18n-zh="2019—2023 · 江西理工大学 · 地理信息科学 学士">2019 – 2023 · B.Sc. GIS, JXUST</p>
-              <p class="journey2-prose"
-                 data-i18n-en="Four undergraduate years in the red-soil hills of southern Jiangxi. Mornings in the GIS lab tracing rare-earth mining footprints from Landsat, afternoons biking through the old city wall. The discipline of remote sensing and Python—and a habit of asking what a map is hiding—was forged here."
-                 data-i18n-zh="赣南红土丘陵间的本科四年。上午在 GIS 实验室用 Landsat 追踪稀土开采的足迹，下午骑车穿越老城墙。遥感与 Python 的基本功，以及“地图背后隐藏着什么”的习惯，都是在这里塑造的。">
-                Four undergraduate years in the red-soil hills of southern
-                Jiangxi. Mornings in the GIS lab tracing rare-earth mining
-                footprints from Landsat, afternoons biking through the old
-                city wall. The discipline of remote sensing and Python—and
-                a habit of asking what a map is hiding—was forged here.
-              </p>
-            </div>
-            <div class="journey2-card-photos">
-              <div class="journey2-frame">
-                <figure><img src="./assets/fig/journey/ganzhou-1.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/ganzhou-2.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/ganzhou-3.jpg" alt="" loading="lazy"/></figure>
-              </div>
-              <div class="journey2-frame-dots"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="journey2-station" data-lat="51.45" data-lng="-2.58" data-zoom="8" id="st-bristol">
-          <div class="journey2-card">
-            <div class="journey2-card-body">
-              <span class="journey2-num">03</span>
-              <h3 class="journey2-place" data-i18n-en="Bristol" data-i18n-zh="布里斯托">Bristol</h3>
-              <p class="journey2-period" data-i18n-en="2023 – 2024 · MSc, University of Bristol" data-i18n-zh="2023—2024 · 布里斯托大学 · 硕士">2023 – 2024 · MSc, University of Bristol</p>
-              <p class="journey2-prose"
-                 data-i18n-en="Across the world, into the pastel terraces and harbour fog of southwestern England. The MSc in Geographic Data Science taught me to think with code and with cities at once — spatial statistics, machine learning on satellite imagery, and long evenings in the Pervasive Media Studio debating what 'fair' means in a model."
-                 data-i18n-zh="一路向西走到英格兰西南部。布里斯托大学的地理数据科学硕士，教会我同时用代码与城市思考问题——空间统计、遥感机器学习，以及在 Pervasive Media Studio 讨论“公平”于一个模型意味着什么的夜晚。">
-                Across the world, into the pastel terraces and harbour fog of
-                southwestern England. The MSc in Geographic Data Science
-                taught me to think with code and with cities at once —
-                spatial statistics, machine learning on satellite imagery,
-                and long evenings debating what 'fair' means in a model.
-              </p>
-            </div>
-            <div class="journey2-card-photos">
-              <div class="journey2-frame">
-                <figure><img src="./assets/fig/journey/bristol-1.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/bristol-2.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/bristol-3.jpg" alt="" loading="lazy"/></figure>
-              </div>
-              <div class="journey2-frame-dots"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="journey2-station" data-lat="39.90" data-lng="116.40" data-zoom="6" id="st-beijing">
-          <div class="journey2-card">
-            <div class="journey2-card-body">
-              <span class="journey2-num">04</span>
-              <h3 class="journey2-place" data-i18n-en="Beijing" data-i18n-zh="北京">Beijing</h3>
-              <p class="journey2-period" data-i18n-en="Joined 2025 · 51WORLD Digital Twin" data-i18n-zh="2025 年入职 · 51WORLD 数字孪生">Joined 2025 · 51WORLD Digital Twin</p>
-              <p class="journey2-prose"
-                 data-i18n-en="I returned to China to work in Beijing. At 51WORLD, I worked on city-scale digital twins and sensor fusion, and learned how to explain a model’s findings and limitations in planning meetings."
-                 data-i18n-zh="我回到中国，在北京加入 51WORLD，参与城市级数字孪生和多源传感器融合工作，也学习如何在规划会议上讲清模型的结果与局限。">
-                I returned to China to work in Beijing. At 51WORLD, I worked on
-                city-scale digital twins and sensor fusion, and learned how to
-                explain a model’s findings and limitations in planning meetings.
-              </p>
-            </div>
-            <div class="journey2-card-photos">
-              <div class="journey2-frame">
-                <figure><img src="./assets/fig/journey/beijing-1.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/beijing-2.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/beijing-3.jpg" alt="" loading="lazy"/></figure>
-              </div>
-              <div class="journey2-frame-dots"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="journey2-station" data-lat="51.48" data-lng="-3.18" data-zoom="8" id="st-cardiff">
-          <div class="journey2-card">
-            <div class="journey2-card-body">
-              <span class="journey2-num">05</span>
-              <h3 class="journey2-place" data-i18n-en="Cardiff" data-i18n-zh="卡迪夫">Cardiff</h3>
-              <p class="journey2-period" data-i18n-en="2026 – present · PhD, Cardiff University" data-i18n-zh="2026 年至今 · 卡迪夫大学 · 博士在读">2026 – present · PhD, Cardiff University</p>
-              <p class="journey2-prose"
-                 data-i18n-en="I moved to Wales for my PhD in Earth Sciences at Cardiff University. Here I use geospatial data to study heatwaves, how heat exposure varies between neighbourhoods, and where communities need support to adapt."
-                 data-i18n-zh="我来到威尔士，在卡迪夫大学攻读地球科学博士。我用地理空间数据研究热浪，关注不同街区的热暴露差异，以及哪些社区更需要适应支持。">
-                I moved to Wales for my PhD in Earth Sciences at Cardiff University.
-                Here I use geospatial data to study heatwaves, how heat exposure
-                varies between neighbourhoods, and where communities need support
-                to adapt.
-              </p>
-            </div>
-            <div class="journey2-card-photos">
-              <div class="journey2-frame">
-                <figure><img src="./assets/fig/journey/cardiff-1.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/cardiff-2.jpg" alt="" loading="lazy"/></figure>
-                <figure><img src="./assets/fig/journey/cardiff-3.jpg" alt="" loading="lazy"/></figure>
-              </div>
-              <div class="journey2-frame-dots"></div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Travel controls floating over the map -->
-      <button class="journey2-arrow is-prev" type="button" aria-label="Previous place"
-              data-i18n-attr-en="aria-label:Previous place" data-i18n-attr-zh="aria-label:上一个地点">‹</button>
-      <button class="journey2-arrow is-next" type="button" aria-label="Next place"
-              data-i18n-attr-en="aria-label:Next place" data-i18n-attr-zh="aria-label:下一个地点">›</button>
-      <nav class="journey2-timeline" id="journey2-timeline" aria-label="Journey timeline"
-           data-i18n-attr-en="aria-label:Journey timeline" data-i18n-attr-zh="aria-label:旅程时间线"></nav>
-      <p class="journey2-hint"
-         data-i18n-en="Tap a pin · ← → · or the timeline below"
-         data-i18n-zh="点按地点 · ← → · 或下方时间线">Tap a pin · ← → · or the timeline below</p>
-
-      <!-- Entry gate: collapses the band until the visitor chooses to begin -->
-      <div class="journey2-gate" id="journey2-gate">
-        <div class="journey2-gate-inner">
-          <p class="journey2-gate-eyebrow"
-             data-i18n-en="The journey" data-i18n-zh="生涯之旅">The journey</p>
-          <h3 class="journey2-gate-line"
-              data-i18n-en="Enter my career journey"
-              data-i18n-zh="进入我的生涯之旅">Enter my career journey</h3>
-          <p class="journey2-gate-sub"
-             data-i18n-en="Five coordinates, one path — from Wenzhou to Cardiff."
-             data-i18n-zh="五个坐标，一条路——从温州到卡迪夫。">Five coordinates, one path — from Wenzhou to Cardiff.</p>
-          <button class="journey2-gate-start" type="button"
-                  data-i18n-attr-en="aria-label:Begin" data-i18n-attr-zh="aria-label:开始"
-                  aria-label="Begin">
-            <span class="journey2-gate-start-label" data-i18n-en="Begin" data-i18n-zh="开始">Begin</span>
-            <span class="journey2-gate-start-arrow" aria-hidden="true">→</span>
-          </button>
         </div>
+        <footer class="rail">
+          <nav class="timeline" id="cities" aria-label="Five cities in chronological order"><ol>
+      <li><button class="stop" type="button" aria-controls="note"><span class="no">01</span><span class="town">Wenzhou</span><span class="when">Hometown</span></button></li>
+      <li><button class="stop" type="button" aria-controls="note"><span class="no">02</span><span class="town">Ganzhou</span><span class="when">2019 – 2023</span></button></li>
+      <li><button class="stop" type="button" aria-controls="note"><span class="no">03</span><span class="town">Bristol</span><span class="when">2023 – 2024</span></button></li>
+      <li><button class="stop" type="button" aria-controls="note"><span class="no">04</span><span class="town">Beijing</span><span class="when">2025</span></button></li>
+      <li><button class="stop" type="button" aria-controls="note"><span class="no">05</span><span class="town">Cardiff</span><span class="when">2026 – present</span></button></li>
+      </ol></nav>
+          <div class="credits"><a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://openfreemap.org/">OpenFreeMap</a><a href="https://openmaptiles.org/">© OpenMapTiles</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+        </footer>
       </div>
-    </div>
+      </section>
+      <dialog id="full" aria-labelledby="place-name"><button id="dismiss" aria-label="Close">×</button><img alt=""><div id="album-nav"></div></dialog>
+    </template>
+    <noscript>Wenzhou · Ganzhou · Bristol · Beijing · Cardiff</noscript>
   </section>
 
   <footer class="pw-footer"
@@ -406,9 +277,8 @@
           data-i18n-zh="© 2025 李书昊">© 2025 Shuhao Li</footer>
 
   <!-- Scripts -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./assets/js/i18n.js" defer></script>
   <script src="./assets/js/reveal-words.js" defer></script>
-  <script src="./assets/js/bio-map.js" defer></script>
+  <script src="./assets/js/bio-map.js?v=journey2" defer></script>
 </body>
 </html>
