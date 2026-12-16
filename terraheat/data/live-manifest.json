@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T23:15:17.199Z",
+  "generatedAt": "2026-12-16T14:28:55.950Z",
   "timezone": "UTC",
   "modis": {
     "dataset": "NASA GIBS MODIS Terra MOD11A1 v6.1 daytime LST",
@@ -73,5 +73,5 @@
       "presence of ST_B10/lwir11 asset"
     ]
   },
-  "previousGeneratedAt": "2026-12-13T17:52:33.237Z"
+  "previousGeneratedAt": "2026-12-15T23:15:17.199Z"
 }
